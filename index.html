@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yara's Birthday — A Very Important Occasion</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --rose: #e8a0b0;
+      --deep: #1a0a2e;
+      --soft: #f9f0ff;
+    }
+
+    body {
+      background: var(--deep);
+      color: var(--soft);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at center, #2d0a4e 0%, var(--deep) 70%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .crown {
+      font-size: 5rem;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px var(--gold));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin: 1rem 0;
+      text-shadow: none;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: rgba(255,255,255,0.6);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: var(--rose);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      animation: bounce 2s infinite;
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.2rem;
+    }
+
+    p strong {
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 1.5rem;
+      opacity: 0.3;
+      letter-spacing: 1rem;
+    }
+
+    /* ── STATS CARD SECTION ── */
+    .stats-section {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      margin: 0 auto;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-card {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 1.2rem;
+      padding: 1.8rem 1rem;
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .stat-card .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.4rem;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .quote-block {
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      background: rgba(201,168,76,0.05);
+      border-radius: 0 1rem 1rem 0;
+    }
+
+    .quote-block p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--soft);
+    }
+
+    .quote-block .attr {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.8rem;
+      margin-bottom: 0;
+    }
+
+    /* ── BOSS BADGE ── */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 2rem 0;
+    }
+
+    .badge {
+      background: rgba(232,160,176,0.15);
+      border: 1px solid var(--rose);
+      color: var(--rose);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0.5rem 0 2rem 1.5rem;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -0.45rem; top: 0.6rem;
+      width: 0.9rem; height: 0.9rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .tl-item .tl-time {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tl-item .tl-text {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      margin-top: 0.3rem;
+    }
+
+    /* ── THANK YOU SECTION ── */
+    .thank-you-section {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.1) 0%, transparent 70%);
+    }
+
+    .big-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: spin-slow 8s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.2);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── GLITTER TEXT ANIM ── */
+    .glitter {
+      background: linear-gradient(90deg, var(--gold), var(--rose), #fff, var(--gold));
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0% center; }
+      to { background-position: 300% center; }
+    }
+
+    /* ── POPUP MODAL (Time is Money) ── */
+    #time-modal {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #time-modal .modal-box {
+      background: #1a0a2e;
+      border: 2px solid var(--gold);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(201,168,76,0.3);
+    }
+
+    #time-modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    #time-modal p {
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #time-modal .timer {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--rose);
+      font-weight: 900;
+      margin: 1rem 0;
+    }
+
+    #time-modal button {
+      background: linear-gradient(135deg, var(--gold), #e0b860);
+      color: var(--deep);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s;
+    }
+
+    #time-modal button:hover {
+      transform: scale(1.05);
+    }
+
+    #time-modal .disclaimer {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      margin-top: 1rem;
+      margin-bottom: 0;
+    }
+
+    /* ── HOVER SPARKLES ── */
+    .sparkle-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rose), #c96070);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,160,176,0.3);
+    }
+
+    .sparkle-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 30px rgba(232,160,176,0.5);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      section { padding: 3rem 1.2rem; }
+      .stats-section { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Time is Money Modal -->
+<div id="time-modal">
+  <div class="modal-box">
+    <h3>⏱️ ATTENTION</h3>
+    <p>
+      Before you proceed, we want to acknowledge that you — <strong style="color:var(--rose)">Yara</strong> — have graced this humble website with your extraordinarily precious time.
+      <br/><br/>
+      A dedicated billing team has calculated the cost of your visit so far:
+    </p>
+    <div class="timer" id="modal-timer">$0.00</div>
+    <p style="font-size:0.85rem; color:rgba(255,255,255,0.5);">
+      (Based on your estimated hourly rate of "way too much for us to afford")
+    </p>
+    <button onclick="closeModal()">I Accept These Terms & Happy Birthday 🎉</button>
+    <p class="disclaimer">* No actual invoices will be sent. Probably. We hope.</p>
+  </div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="crown">👑</div>
+  <p class="subtitle">A rare alignment of stars has occurred.</p>
+  <h1>Happy Birthday,<br/>Yara</h1>
+  <p class="tagline">Boss Lady · Visionary · Certified Too Busy For This</p>
+  <p class="scroll-hint">▼ scroll if your schedule permits ▼</p>
+</div>
+
+<!-- ── SECTION 1: THE HONOR ── -->
+<section>
+  <p class="section-label">📜 Official Statement</p>
+  <h2>We are <span class="glitter">deeply honored</span> by your presence</h2>
+  <p>
+    We understand that you had approximately <strong>47 meetings</strong>,
+    <strong>3 board calls</strong>, and a Cannes trip to rearrange just to find the 11 seconds
+    it took to open this link. We do not take this lightly. There are UN summits
+    with worse attendance.
+  </p>
+  <p>
+    Historians will note this day as the moment <strong>Yara briefly stopped conquering
+    the business world</strong> to read some words on a screen written by someone
+    who clearly has too much free time.
+  </p>
+  <div class="quote-block">
+    <p>"Time is money. Yara has both. We have neither. Yet here we are."</p>
+    <p class="attr">— The Department of Obviously True Statements</p>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ── SECTION 2: THE BOSS LADY ── -->
+<section>
+  <p class="section-label">💼 Professional Dossier</p>
+  <h2>On the matter of being a <span class="glitter">Boss Lady</span></h2>
+
+  <div class="badge-row">
+    <span class="badge">CEO of Herself</span>
+    <span class="badge">Unbothered by Design</span>
+    <span class="badge">Deadline Slayer</span>
+    <span class="badge">Main Character Energy</span>
+    <span class="badge">Answers Emails Faster Than We Answer Our Feelings</span>
+    <span class="badge">Fluent in Business</span>
+    <span class="badge">Has a 5-Year Plan (And She's Ahead of It)</span>
+  </div>
+
+  <p>
+    Yara does not simply <em>run</em> a business. She curates an empire,
+    schedules it into neat little calendar blocks, and then somehow still looks
+    like she just stepped off a yacht. Scientists are baffled. We are just impressed.
+  </p>
+  <p>
+    Where most people have a work-life balance, Yara has a
+    <strong>work-work-also-work-but-make-it-glamorous</strong> balance.
+    And somehow it works? It really works. It's honestly a little annoying
+    how well it works.
+  </p>
+  <p>
+    She negotiates deals with the calm energy of someone who already knows
+    she's going to win. Because she does. <strong>She always does.</strong>
+  </p>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ── STATS ── -->
+<div class="stats-section">
+  <p class="section-label" style="text-align:center">📊 Yara: By The Numbers</p>
+  <h2 style="font-family:'Playfair Display',serif; font-size:2rem;">An Empirical Analysis</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number">∞</div>
+      <div class="label">Levels of Unbothered</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">0</div>
+      <div class="label">Days Off (by choice)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">💅</div>
+      <div class="label">Stress Level</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">1</div>
+      <div class="label">Person in the Room<br/>(everyone else is extras)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">100%</div>
+      <div class="label">Deals She Won</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">11s</div>
+      <div class="label">Time Gifted to This Website<br/>(We are grateful)</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="padding: 3rem 0">✦ ✦ ✦</div>
+
+<!-- ── TIMELINE: HER DAY ── -->
+<section>
+  <p class="section-label">📅 A Day in the Life</p>
+  <h2>Her Birthday Schedule<br/><span style="font-size:1.5rem; color:rgba(255,255,255,0.4)">(Reconstructed by Intelligence Services)</span></h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">5:30 AM</div>
+      <div class="tl-text">Wakes up. Already ahead of the competition. Sends three emails before most people turn off their alarm.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">7:00 AM</div>
+      <div class="tl-text">Power breakfast. Probably something expensive and virtuous. A smoothie that costs more than our lunch.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">9:00 AM</div>
+      <div class="tl-text">First of fourteen meetings. Runs them all. Leaves each one having made a decision everyone else was too scared to make.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">1:00 PM</div>
+      <div class="tl-text">"Lunch." (Defined loosely. Probably a call with someone important eating a sandwich.)</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">3:47 PM</div>
+      <div class="tl-text">Someone sends her this birthday website. She opens it on her way between meetings. Gives it 11 glorious seconds. <strong style="color:var(--gold)">We are eternally grateful.</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:00 PM</div>
+      <div class="tl-text">Finishes the day by casually solving a problem three consultants had been working on since Tuesday.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">11:59 PM</div>
+      <div class="tl-text">Finally exhales. Happy birthday, Yara. You've earned it.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ── THANK YOU ── -->
+<div class="thank-you-section">
+  <section style="padding-top: 1rem;">
+    <p class="section-label" style="text-align:center">💛 From The Bottom of Our Hearts</p>
+    <h2 style="text-align:center">A Formal Thank You<br/>for Your Time</h2>
+    <p style="text-align:center; max-width: 600px; margin: 0 auto 1.5rem;">
+      Yara, we genuinely understand that your schedule is a masterpiece of
+      optimization and that every second costs more than our entire event budget.
+      So the fact that you clicked this link — and potentially even scrolled this far —
+      is the greatest gift you could give.
+    </p>
+    <p style="text-align:center; max-width: 600px; margin: 0 auto 1.5rem;">
+      On this birthday, we just want you to know: <strong>the world runs a little better because
+      you're in it.</strong> Every room you walk into gets 15% more decisive.
+      Every meeting you join actually ends with an outcome.
+      Every business you touch remembers what it was supposed to be doing.
+    </p>
+    <p style="text-align:center; max-width: 600px; margin: 0 auto 2.5rem;">
+      You are, without question, an absolute <strong>boss</strong>.
+      Not in the corporate HR sense. In the
+      <em>"everyone in the room knows it and nobody argues"</em> sense.
+      The kind of boss that actually deserves the title.
+    </p>
+    <p style="text-align:center; max-width: 600px; margin: 0 auto 2.5rem;">
+      So: <strong style="font-size:1.3rem; color:var(--gold)">Happy Birthday, Queen. 🎂👑</strong><br/>
+      May your year be as powerful as your handshake,<br/>
+      as sharp as your instincts,<br/>
+      and occasionally — just occasionally — a little bit slow.<br/>
+      <span style="color:rgba(255,255,255,0.4); font-size:0.9rem;">(You deserve a break. Please take one. We're worried.)</span>
+    </p>
+    <div style="text-align:center">
+      <button class="sparkle-btn" onclick="launchCelebration()">🎉 Press if you're feeling festive</button>
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Made with ✨ and mild panic at the thought of wasting Yara's time.</p>
+  <p style="margin-top:0.5rem">© Today · All Rights Reserved · No refunds on time spent reading this.</p>
+</footer>
+
+<script>
+  // ── Modal billing counter ──
+  let modalSeconds = 0;
+  let modalInterval;
+  const HOURLY = 9999;
+
+  function startBillingClock() {
+    modalInterval = setInterval(() => {
+      modalSeconds += 0.1;
+      const cost = (HOURLY / 3600) * modalSeconds;
+      document.getElementById('modal-timer').textContent = '$' + cost.toFixed(2);
+    }, 100);
+  }
+
+  function closeModal() {
+    clearInterval(modalInterval);
+    document.getElementById('time-modal').style.display = 'none';
+    launchCelebration();
+  }
+
+  startBillingClock();
+
+  // ── Confetti ──
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiActive = false;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const COLORS = ['#c9a84c', '#e8a0b0', '#ffffff', '#a084cc', '#f9d423', '#ff6b6b'];
+
+  function spawnConfetti(n) {
+    for (let i = 0; i < n; i++) {
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        w: 8 + Math.random() * 8,
+        h: 4 + Math.random() * 4,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2,
+        opacity: 1,
+      });
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiPieces = confettiPieces.filter(p => p.opacity > 0.01);
+    for (const p of confettiPieces) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.angle += p.spin;
+      p.vy += 0.05;
+      if (p.y > canvas.height) p.opacity -= 0.05;
+    }
+    if (confettiActive || confettiPieces.length > 0) requestAnimationFrame(drawConfetti);
+  }
+
+  function launchCelebration() {
+    confettiActive = true;
+    spawnConfetti(200);
+    drawConfetti();
+    let bursts = 0;
+    const interval = setInterval(() => {
+      spawnConfetti(80);
+      bursts++;
+      if (bursts >= 5) {
+        confettiActive = false;
+        clearInterval(interval);
+      }
+    }, 600);
+  }
+
+  // ── Sparkle button extra confetti ──
+  document.querySelector('.sparkle-btn').addEventListener('click', () => {
+    spawnConfetti(300);
+    if (confettiPieces.length > 0) return;
+    drawConfetti();
+  });
+</script>
+</body>
+</html>
